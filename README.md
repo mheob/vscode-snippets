@@ -2,8 +2,7 @@
 
 [![GitHub issues](https://img.shields.io/github/issues/mheob/vscode-snippets?logo=github&style=for-the-badge)](https://github.com/mheob/vscode-snippets)
 
-This extension provides you Snippets for the development with Next.js, React in a TypeScript environment in
-[VS Code](https://code.visualstudio.com/).
+This extension provides you Snippets for the development with Next.js, React in a TypeScript environment in [VS Code](https://code.visualstudio.com/).
 
 ## Supported languages (file extensions)
 
@@ -53,19 +52,19 @@ export default MyDynamicComponentName;
 
 ### Export and Import
 
-| Trigger            | Content                                                         | Only for languages |
-| :----------------- | :-------------------------------------------------------------- | :----------------- |
-| `expAllFrom⇥`      | exports all from module `export * from '…'`                     |                    |
-| `expAs⇥`           | exports all as alias from module `export … as … from '…'`       |                    |
-| `expConst⇥`        | exports const `export const … = …`                              |                    |
-| `exportDefault⇥`   | exports default `export default …`                              |                    |
-| `impFrom⇥`         | imports entire module `import … from '…'`                       |                    |
-| `impAllFrom⇥`      | imports all as alias from module `import … as … from '…'`       |                    |
-| `impDestructured⇥` | imports only destructed part of module `import { … } from '…'`  |                    |
-| `impFileOnly⇥`     | imports entire module without module name `import '…'`          |                    |
-| `impReact⇥`        | import the `React` module `import React from 'react'`           | `.jsx`, `.tsx`     |
-| `impReactDom⇥`     | import the `ReactDOM` module `import ReactDOM from 'react-dom'` | `.jsx`, `.tsx`     |
-| `impType⇥`         | import only the type from module `import type { … } from '…'`   | `.ts`, `.tsx`      |
+| Trigger | Content | Only for languages |
+| :-- | :-- | :-- |
+| `expAllFrom⇥` | exports all from module `export * from '…'` |  |
+| `expAs⇥` | exports all as alias from module `export … as … from '…'` |  |
+| `expConst⇥` | exports const `export const … = …` |  |
+| `exportDefault⇥` | exports default `export default …` |  |
+| `impFrom⇥` | imports entire module `import … from '…'` |  |
+| `impAllFrom⇥` | imports all as alias from module `import … as … from '…'` |  |
+| `impDestructured⇥` | imports only destructed part of module `import { … } from '…'` |  |
+| `impFileOnly⇥` | imports entire module without module name `import '…'` |  |
+| `impReact⇥` | import the `React` module `import React from 'react'` | `.jsx`, `.tsx` |
+| `impReactDom⇥` | import the `ReactDOM` module `import ReactDOM from 'react-dom'` | `.jsx`, `.tsx` |
+| `impType⇥` | import only the type from module `import type { … } from '…'` | `.ts`, `.tsx` |
 
 ### Functions
 
@@ -78,11 +77,11 @@ export default MyDynamicComponentName;
 
 ### Next.js Functions
 
-| Trigger               | Content                                                    | Only for languages |
-| :-------------------- | :--------------------------------------------------------- | :----------------- |
-| `getServerSideProps⇥` | creates the Next.js specific `getServerSideProps` function | `.tsx`             |
-| `getStaticPaths⇥`     | creates the Next.js specific `getStaticPaths` function     | `.tsx`             |
-| `getStaticProps⇥`     | creates the Next.js specific `getStaticProps` function     | `.tsx`             |
+| Trigger | Content | Only for languages |
+| :-- | :-- | :-- |
+| `getServerSideProps⇥` | creates the Next.js specific `getServerSideProps` function | `.tsx` |
+| `getStaticPaths⇥` | creates the Next.js specific `getStaticPaths` function | `.tsx` |
+| `getStaticProps⇥` | creates the Next.js specific `getStaticProps` function | `.tsx` |
 
 ### React Hooks
 

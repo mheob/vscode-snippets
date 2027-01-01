@@ -6,7 +6,7 @@ Thank you for your interest in contributing! This guide will help you get starte
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v24 or higher
+- [Node.js](https://nodejs.org/) v26 or higher
 - [pnpm](https://pnpm.io/) package manager
 
 ### Getting Started
@@ -81,14 +81,13 @@ This merges snippets hierarchically and outputs to `snippets/`.
 Before submitting, ensure your code passes all checks:
 
 ```bash
-pnpm lint       # Run ESLint
+pnpm check      # Format, lint and type check
 ```
 
 The project uses:
 
-- **ESLint** with flat config for linting
-- **Prettier** for code formatting (runs automatically via lint-staged)
-- **Husky** for pre-commit hooks
+- **[Vite+](https://viteplus.dev/)** (`vp`) for formatting (oxfmt), linting (oxlint) and type checking, configured in `vite.config.ts`
+- **Git hooks** in `.vite-hooks/`, installed by `pnpm install`; staged files are checked and fixed before each commit
 
 ## Testing Your Changes
 

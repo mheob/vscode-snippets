@@ -1,31 +1,11 @@
 {
-	// Auto fix
-	"editor.codeActionsOnSave": {
-		"source.fixAll.eslint": "explicit",
-		"source.organizeImports": "never"
-	},
-
-	"editor.formatOnSave": false,
-	// Enable eslint for all supported languages
-	"eslint.validate": [
-		"javascript",
-		"javascriptreact",
-		"typescript",
-		"typescriptreact",
-		"json",
-		"jsonc",
-		"html",
-		"markdown",
-		"toml",
-		"yaml",
-		"github-actions-workflow"
-	],
-	// Extensions
-	"markdownlint.config": {
-		"MD024": false,
-		"MD033": false,
-		"default": true
-	},
-	// Disable the default formatter, use eslint instead
-	"prettier.enable": false
+	// Vite+ (oxfmt and oxlint) formats and lints; the config lives in vite.config.ts.
+	"editor.defaultFormatter": "oxc.oxc-vscode",
+	"[javascript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"[typescript]": { "editor.defaultFormatter": "oxc.oxc-vscode" },
+	"oxc.disableNestedConfig": true,
+	"oxc.fmt.disableNestedConfig": true,
+	"editor.formatOnSave": true,
+	"editor.formatOnSaveMode": "file",
+	"editor.codeActionsOnSave": { "source.fixAll.oxc": "explicit" }
 }
