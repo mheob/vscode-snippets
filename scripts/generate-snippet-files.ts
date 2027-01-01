@@ -12,33 +12,29 @@ import {
 	TS_REACT_FILE_NAME,
 	TS_REACT_SNIPPETS_DIRECTORY,
 	TS_SNIPPETS_DIRECTORY,
-} from './constants';
-import { getSnippetsFromFolder, writeSnippetFile } from './utils';
+} from './constants.ts';
+import { getSnippetsFromFolder, writeSnippetFile } from './utils.ts';
 
 /** Generate snippets files. */
 const generateSnippetFiles = async (): Promise<void> => {
 	await rm(OUTPUT_DIRECTORY, { force: true, recursive: true });
 	await mkdir(OUTPUT_DIRECTORY);
 
-	const mdSnippetsObject = await getSnippetsFromFolder(MD_SNIPPETS_DIRECTORY);
-	writeSnippetFile(MD_FILE_NAME, mdSnippetsObject);
+	const [md, js, jsReact, ts, tsReact] = await Promise.all([
+		getSnippetsFromFolder(MD_SNIPPETS_DIRECTORY),
+		getSnippetsFromFolder(JS_SNIPPETS_DIRECTORY),
+		getSnippetsFromFolder(JS_REACT_SNIPPETS_DIRECTORY),
+		getSnippetsFromFolder(TS_SNIPPETS_DIRECTORY),
+		getSnippetsFromFolder(TS_REACT_SNIPPETS_DIRECTORY),
+	]);
 
-	const jsSnippetsObject = await getSnippetsFromFolder(JS_SNIPPETS_DIRECTORY);
-	writeSnippetFile(JS_FILE_NAME, jsSnippetsObject);
-
-	const jsReactSnippetsObject = await getSnippetsFromFolder(JS_REACT_SNIPPETS_DIRECTORY);
-	writeSnippetFile(JS_REACT_FILE_NAME, { ...jsSnippetsObject, ...jsReactSnippetsObject });
-
-	const tsSnippetsObject = await getSnippetsFromFolder(TS_SNIPPETS_DIRECTORY);
-	writeSnippetFile(TS_FILE_NAME, { ...jsSnippetsObject, ...tsSnippetsObject });
-
-	const tsReactSnippetsObject = await getSnippetsFromFolder(TS_REACT_SNIPPETS_DIRECTORY);
-	writeSnippetFile(TS_REACT_FILE_NAME, {
-		...jsSnippetsObject,
-		...jsReactSnippetsObject,
-		...tsSnippetsObject,
-		...tsReactSnippetsObject,
-	});
+	await Promise.all([
+		writeSnippetFile(MD_FILE_NAME, md),
+		writeSnippetFile(JS_FILE_NAME, js),
+		writeSnippetFile(JS_REACT_FILE_NAME, { ...js, ...jsReact }),
+		writeSnippetFile(TS_FILE_NAME, { ...js, ...ts }),
+		writeSnippetFile(TS_REACT_FILE_NAME, { ...js, ...jsReact, ...ts, ...tsReact }),
+	]);
 };
 
-generateSnippetFiles();
+await generateSnippetFiles();

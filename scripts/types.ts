@@ -1,5 +1,5 @@
 export interface Snippet {
-	body: string | string[];
-	description?: string;
-	prefix: string;
+	readonly body: string | readonly string[];
+	readonly description?: string;
+	readonly prefix: string;
 }

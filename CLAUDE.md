@@ -4,15 +4,14 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-**vscode-snippets** is a VS Code extension that provides code snippets for modern web development with Next.js and React in
-TypeScript. Published by "mheob" as a VS Code extension.
+**vscode-snippets** is a VS Code extension that provides code snippets for modern web development with Next.js and React in TypeScript. Published by "mheob" as a VS Code extension.
 
 ## Build & Development Commands
 
 ```bash
 pnpm install      # Install dependencies
 pnpm build        # Generate snippet files from src/ to snippets/
-pnpm lint         # Run ESLint
+vp check          # Format, lint and type check (vp check --fix fixes what it can)
 ```
 
 ## Project Architecture

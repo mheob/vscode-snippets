@@ -1,5 +1,4 @@
 {
-	"publisher": "mheob",
 	"name": "vscode-snippets",
 	"displayName": "Snippets for Next.js, React in TypeScript",
 	"version": "2.1.1",
@@ -9,23 +8,25 @@
 		"Snippets"
 	],
 	"keywords": [
-		"next.js",
 		"javascript",
+		"next.js",
 		"react",
 		"snippets",
 		"typescript"
 	],
-	"icon": "images/logo.png",
 	"homepage": "https://github.com/mheob/vscode-snippets#readme",
 	"bugs": {
 		"url": "https://github.com/mheob/vscode-snippets/issues"
 	},
+	"license": "MIT",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/mheob/vscode-snippets.git"
 	},
-	"license": "MIT",
-	"type": "module",
+	"sponsor": {
+		"url": "https://github.com/sponsors/mheob"
+	},
+	"publisher": "mheob",
 	"files": [
 		"LICENSE",
 		"README.md",
@@ -33,13 +34,26 @@
 		"package.json",
 		"snippets"
 	],
+	"type": "module",
 	"scripts": {
-		"build": "pnpm clean && tsx scripts/generate-snippet-files.ts",
-		"clean": "rimraf snippets",
+		"build": "node scripts/generate-snippet-files.ts",
+		"check": "vp check",
+		"check:catalog": "node scripts/check-catalog.ts",
+		"check:vite-plus": "node scripts/check-vite-plus-versions.ts",
 		"deploy": "pnpm exec vsce package --no-dependencies",
-		"lint": "eslint .",
-		"prepare": "husky install",
+		"prepare": "vp config",
 		"vscode:prepublish": "pnpm build"
+	},
+	"devDependencies": {
+		"@mheob/oxfmt-config": "catalog:",
+		"@mheob/oxlint-config": "catalog:",
+		"@types/node": "catalog:",
+		"@vscode/vsce": "catalog:",
+		"eslint-plugin-regexp": "catalog:",
+		"oxfmt": "catalog:",
+		"oxlint": "catalog:",
+		"typescript": "catalog:",
+		"vite-plus": "catalog:"
 	},
 	"contributes": {
 		"snippets": [
@@ -65,38 +79,9 @@
 			}
 		]
 	},
-	"lint-staged": {
-		"**/*.{ts,json,md,yml}": "prettier --write",
-		"**/*.ts": "eslint --fix"
-	},
-	"devDependencies": {
-		"@mheob/eslint-config": "^9.1.0",
-		"@mheob/prettier-config": "^3.5.0",
-		"@types/node": "^26.6.6",
-		"@typescript-eslint/eslint-plugin": "^8.73.0",
-		"@typescript-eslint/parser": "^8.73.0",
-		"@vscode/vsce": "^4.1.1",
-		"eslint": "^9.39.5",
-		"husky": "^9.1.7",
-		"lint-staged": "^16.4.0",
-		"prettier": "^3.10.1",
-		"rimraf": "^6.1.4",
-		"tsx": "^4.23.15",
-		"typescript": "^5.9.3"
-	},
-	"packageManager": "pnpm@12.18.0",
+	"icon": "images/logo.png",
 	"engines": {
 		"vscode": "^1.102.1"
 	},
-	"pnpm": {
-		"onlyBuiltDependencies": [
-			"@vscode/vsce-sign",
-			"esbuild",
-			"keytar",
-			"unrs-resolver"
-		]
-	},
-	"sponsor": {
-		"url": "https://github.com/sponsors/mheob"
-	}
+	"packageManager": "pnpm@12.31.0"
 }
