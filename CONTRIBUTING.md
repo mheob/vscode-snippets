@@ -103,6 +103,15 @@ The project uses:
 3. Push your branch and open a Pull Request
 4. Describe what your changes do and why
 
+## Releasing
+
+For maintainers:
+
+1. Raise `version` in `package.json` and merge it to `main`. The Marketplace refuses a version that already exists.
+2. Create a GitHub release. `publish.yml` then publishes the extension through trusted publishing (OIDC), without a token. The workflow's file name must stay `publish.yml`, because the Marketplace policy names it.
+
+`pnpm run package` builds the `.vsix` locally without publishing it.
+
 ## Questions?
 
 If you have questions or run into issues, please [open an issue](https://github.com/mheob/vscode-snippets/issues).

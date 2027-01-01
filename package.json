@@ -40,7 +40,8 @@
 		"check": "vp check",
 		"check:catalog": "node scripts/check-catalog.ts",
 		"check:vite-plus": "node scripts/check-vite-plus-versions.ts",
-		"deploy": "pnpm exec vsce package --no-dependencies",
+		"deploy": "vsce publish --no-dependencies --oidc",
+		"package": "vsce package --no-dependencies",
 		"prepare": "vp config",
 		"vscode:prepublish": "pnpm build"
 	},
