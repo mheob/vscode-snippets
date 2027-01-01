@@ -7,6 +7,9 @@ on:
 
 permissions:
   contents: read
+  # Trusted publishing: `vsce publish --oidc` exchanges the job's OIDC token for a short-lived
+  # Marketplace credential (policy of the publisher `mheob` for this repository and `publish.yml`).
+  id-token: write
 
 env:
   # `vp install` runs `prepare` (`vp config`); CI needs no Git hooks.
@@ -18,6 +21,7 @@ jobs:
   publish:
     name: Publish to VS Code Marketplace
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout Repo
@@ -34,5 +38,3 @@ jobs:
 
       - name: Publish to VS Code Marketplace
         run: pnpm run deploy
-        env:
-          VSCE_PAT: ${{ secrets.VSCE_PAT }}
